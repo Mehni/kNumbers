@@ -313,7 +313,11 @@
                 if (i.Calls(TryJumpAndSelectInfo))
                     i.operand = AccessTools.Method(typeof(Numbers), nameof(ClickPawn));
                 if (i.Calls(EscapeCurrentTabInfo))
+                {
+                    //the original is a callvirt; SodThisImOut is static, which .NET 10 (RimWorld 1.7) rejects unless it's a plain call.
+                    i.opcode = OpCodes.Call;
                     i.operand = AccessTools.Method(typeof(Numbers), nameof(SodThisImOut));
+                }
 
                 yield return i;
             }

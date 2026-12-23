@@ -1,19 +1,33 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
+		<TargetFrameworks>net48;net10.0</TargetFrameworks>
 		<AssemblyTitle>Numbers</AssemblyTitle>
 		<Product>Numbers</Product>
 		<Copyright>Copyright © Mehni 2024</Copyright>
 		<FileVersion>1.1.0.0</FileVersion>
 		<DebugType>none</DebugType>
 		<LangVersion>latest</LangVersion>
-		<OutputPath>..\1.6\Assemblies\</OutputPath>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	</PropertyGroup>
-	<ItemGroup>
+
+	<!-- RimWorld 1.6 -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+		<OutputPath>..\1.6\Assemblies\</OutputPath>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net48'">
 		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4502-beta" />
 		<PackageReference Include="Lib.Harmony" Version="2.3.6">
 			<PrivateAssets>all</PrivateAssets>
 		</PackageReference>
+	</ItemGroup>
+
+	<!-- RimWorld 1.7 -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<OutputPath>..\1.7\Assemblies\</OutputPath>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+		<PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.5" />
 	</ItemGroup>
 </Project>
